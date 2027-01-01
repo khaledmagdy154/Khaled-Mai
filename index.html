@@ -187,7 +187,9 @@ html[lang=ar] .rsvp form{text-align:right}
  <style>
  .gal{position:relative;height:370px;margin:10px 0 0;perspective:900px;touch-action:pan-y}
  .gal .ring{position:absolute;left:50%;top:10px;width:240px;height:300px;margin-left:-120px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
- .gal figure{position:absolute;inset:0;margin:0;border-radius:12px;background:#fbfaf8 center/contain no-repeat;border:6px solid #fbfaf8;box-shadow:0 14px 30px rgba(70,55,35,.22);backface-visibility:hidden}
+ .gal figure{position:absolute;inset:0;margin:0;border-radius:12px;overflow:hidden;isolation:isolate;background:#e9e5de;border:6px solid #fbfaf8;box-shadow:0 14px 30px rgba(70,55,35,.22);backface-visibility:hidden}
+ .gal figure::after{content:"";position:absolute;inset:0;z-index:1;background:var(--img) center/contain no-repeat}
+ .gal figure::before{content:"";position:absolute;inset:-12%;z-index:0;background:var(--img) center/cover;filter:blur(16px) saturate(1.1) brightness(.92);transform:scale(1.1)}
  .gal .dots{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px}
  .gal .dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(163,139,101,.35);cursor:pointer}
  .gal .dots button[aria-current=true]{background:var(--gold)}
@@ -313,7 +315,7 @@ const CFG={
   music:'walad-loop.mp3',                    // '' for no music
   autoScroll:true,                           // page glides down by itself after opening; stops when the guest touches it
   defaultLang:'en',                          // 'en' or 'ar' — what guests see first (add ?lang=ar to the link to open in Arabic)
-  gallery:[{src:'img/p-kids.jpg'},{src:'img/p-street.jpg'},{src:'img/p-pyramid.jpg'},{src:'img/p-walk.jpg'}],  // your photos; [] hides
+  gallery:[{src:'img/p-kids.jpg'},{src:'img/p-infinity.jpg'},{src:'img/p-pyramid.jpg'},{src:'img/p-walk.jpg'}],  // your photos; [] hides
   // RSVP opens WhatsApp to this number (international format, e.g. '201001234567'). '' hides the section.
   rsvpWhatsApp:'',
 
@@ -425,7 +427,7 @@ setInterval(tick,1000);
 // gallery: 3D ring (built once; the photos don't change with the language)
 if(CFG.gallery&&CFG.gallery.length){
   const n=CFG.gallery.length,step=360/n,rad=Math.round(120/Math.tan(Math.PI/n))+50;
-  $('ring').innerHTML=CFG.gallery.map((g,i)=>{const src=g.src||g;return `<figure style="background-image:url('${src}');transform:rotateY(${i*step}deg) translateZ(${rad}px)"></figure>`}).join('');
+  $('ring').innerHTML=CFG.gallery.map((g,i)=>{const src=g.src||g;return `<figure style="--img:url('${src}');transform:rotateY(${i*step}deg) translateZ(${rad}px)"></figure>`}).join('');
   $('dots').innerHTML=CFG.gallery.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}"></button>`).join('');
   let cur=0;const show=i=>{cur=(i+n)%n;$('ring').style.transform=`translateZ(${-rad}px) rotateY(${-cur*step}deg)`;[...$('dots').children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
   show(0);[...$('dots').children].forEach((b,k)=>b.onclick=()=>{show(k);reset()});
