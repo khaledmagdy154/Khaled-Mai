@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f1f0ed">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f2f1ee;--ink:#5f584e;--gold:#a38b65;--gold2:#8c7550;--soft:#8d867b;
   --display:'Italiana','Cormorant Garamond',serif;--serif:'Cormorant Garamond',Georgia,serif;--script:'Pinyon Script',cursive}
@@ -35,6 +35,28 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
 </style>
 </head>
 <body class="locked">
+<style>
+[hidden]{display:none!important}
+.lang{position:fixed;z-index:70;top:max(12px,env(safe-area-inset-top));right:14px;display:flex;padding:3px;border-radius:30px;background:rgba(251,250,247,.92);box-shadow:0 4px 14px rgba(80,65,45,.18),inset 0 0 0 1px rgba(163,139,101,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lang button{min-width:52px;min-height:36px;padding:4px 12px;border:0;border-radius:26px;background:none;cursor:pointer;color:var(--gold2);font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.08em}
+.lang button:last-child{font:700 16px/1 'Amiri',serif;letter-spacing:0}
+.lang button[aria-pressed=true]{background:linear-gradient(180deg,#b59d76,#987f59);color:#fff;box-shadow:0 2px 6px rgba(110,85,45,.3)}
+.lang button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+html[lang=ar]{--display:'Aref Ruqaa','Amiri',serif;--serif:'Amiri',Georgia,serif;--script:'Aref Ruqaa','Amiri',serif}
+html[lang=ar] body{font-size:19px;line-height:1.9}
+html[lang=ar] *{letter-spacing:0!important;font-style:normal!important}
+html[lang=ar] .kicker,html[lang=ar] .stdate,html[lang=ar] .flip small,html[lang=ar] .datebox span{text-transform:none;font-family:'Amiri',serif;font-weight:700}
+html[lang=ar] .big{font-size:clamp(54px,16vw,70px);line-height:1.25}
+html[lang=ar] .card3d .nm{font-size:clamp(40px,12vw,50px);line-height:1.3}
+html[lang=ar] .amp,html[lang=ar] .card3d .amp{font-family:'Aref Ruqaa',serif}
+html[lang=ar] .couple{font-size:clamp(40px,11vw,50px)}
+html[lang=ar] .tl{text-align:right}
+html[lang=ar] .tl::before{left:auto;right:104px}
+html[lang=ar] .tl li::before{left:auto;right:99px}
+html[lang=ar] .tl b{text-align:left}
+html[lang=ar] .rsvp form{text-align:right}
+</style>
+<div class="lang" id="lang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ar" aria-pressed="false">عربي</button></div>
 <canvas class="sparkles" id="sparkles" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="orn" viewBox="0 0 120 14"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round"><path d="M4 7h40M76 7h40"/><path d="M60 7c-4-6-10-6-13 0 3 6 9 6 13 0zM60 7c4-6 10-6 13 0-3 6-9 6-13 0z" fill="currentColor" fill-opacity=".18"/></g><circle cx="60" cy="7" r="2.4" fill="#fff" stroke="currentColor" stroke-width=".6"/></symbol></svg>
 
@@ -71,7 +93,7 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
   <img class="fl" src="img/fl-top.webp" alt="" style="bottom:-16px;left:-14px;width:46%;scale:-1 -1;transform-origin:50% 50%">
   <div class="body">
    <div class="seal" id="sealTxt"></div>
-   <p class="nm" id="cGroom"></p><span class="amp">&amp;</span><p class="nm" id="cBride"></p>
+   <p class="nm" id="cGroom"></p><span class="amp" data-t="and">&amp;</span><p class="nm" id="cBride"></p>
    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
    <p class="dt" id="cDate"></p>
    <p class="inv" id="cInv"></p>
@@ -104,9 +126,9 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
    <img class="fl" src="img/fl-top.webp" alt="" style="bottom:-4px;left:-10px;width:105%;scale:-1 -1;transform-origin:50% 50%;left:-30px">
 
    <svg class="twig rv" viewBox="0 0 36 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".9"><path d="M2 14C12 12 22 8 34 3"/><path d="M12 11c-1-4 1-6 4-7M19 8c0-3 2-5 5-5M24 7c2 1 5 1 7-1M15 10c2 2 5 3 8 2"/></g></svg>
-   <p class="stdate rv">SAVE THE DATE</p>
+   <p class="stdate rv" data-t="saveTheDate">SAVE THE DATE</p>
    <h1 class="big" id="hGroom"></h1>
-   <div class="amp rv">&amp;</div>
+   <div class="amp rv" data-t="and">&amp;</div>
    <p class="big" id="hBride"></p>
    <p class="when rv" id="hWhen"></p>
   </div>
@@ -124,7 +146,7 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
  .couple{font:400 clamp(40px,12vw,52px)/1.1 var(--script);color:var(--gold);margin:20px 0 6px}
  </style>
  <section class="panel emb rv">
-  <p class="kicker">Together with their families</p>
+  <p class="kicker" data-t="kFamilies">Together with their families</p>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <div class="fam" id="families"></div>
   <p class="verse" id="verse1"></p>
@@ -151,13 +173,13 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
  </style>
  <section class="panel emb rv">
   <img class="fl" src="img/eucalyptus.webp" alt="" style="top:-34px;right:-40px;width:52%;transform-origin:100% 0">
-  <p class="kicker">The celebration</p>
+  <p class="kicker" data-t="kCelebration">The celebration</p>
   <h2 id="hWhen2"></h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <div class="datebox"><span id="dWeek"></span><b id="dDay"></b><span id="dMonth"></span></div>
   <p class="yr" id="dYear"></p>
   <p style="font:italic 400 22px var(--serif);margin:0" id="dTime"></p>
-  <div class="flip" role="timer" aria-live="off"><div><b id="cd">0</b><small>Days</small></div><div><b id="ch">0</b><small>Hours</small></div><div><b id="cm">0</b><small>Min</small></div><div><b id="cs">0</b><small>Sec</small></div></div>
+  <div class="flip" role="timer" aria-live="off"><div><b id="cd">0</b><small data-t="days">Days</small></div><div><b id="ch">0</b><small data-t="hours">Hours</small></div><div><b id="cm">0</b><small data-t="mins">Min</small></div><div><b id="cs">0</b><small data-t="secs">Sec</small></div></div>
   <a class="btn" id="calBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="calLbl"></span></a>
  </section>
 
@@ -171,7 +193,7 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
  .gal .dots button[aria-current=true]{background:var(--gold)}
  </style>
  <section class="panel emb rv" id="s-gal">
-  <p class="kicker">Moments</p>
+  <p class="kicker" data-t="kMoments">Moments</p>
   <h2 id="hGal"></h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <div class="gal" id="gal" aria-roledescription="carousel"><div class="ring" id="ring"></div><div class="dots" id="dots"></div></div>
@@ -189,7 +211,7 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
  </style>
  <section class="panel emb rv">
   <img class="fl" src="img/fl-top.webp" alt="" style="bottom:-4px;left:-10px;width:58%;scale:-1 -1;transform-origin:50% 50%">
-  <p class="kicker">The evening</p>
+  <p class="kicker" data-t="kEvening">The evening</p>
   <h2 id="hOrder"></h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <ol class="tl" id="timeline"></ol><div style="height:110px"></div>
@@ -204,7 +226,7 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
  </style>
  <section class="panel emb rv">
   <div class="venue-ph" role="img" aria-label="The wedding hall"></div>
-  <p class="kicker">Where we meet</p>
+  <p class="kicker" data-t="kWhere">Where we meet</p>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <p class="vname" id="venue"></p>
   <p class="vaddr" id="addr"></p>
@@ -213,7 +235,7 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
 
  <!-- ================= NOTES ================= -->
  <section class="panel emb rv" id="s-notes">
-  <p class="kicker">A note to our guests</p>
+  <p class="kicker" data-t="kNotes">A note to our guests</p>
   <h2 id="hNotes"></h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <div id="noteList"></div>
@@ -236,7 +258,7 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
  .msg{min-height:1.4em;text-align:center;color:#9a5b4c;font-style:italic;margin:8px 0 0}
  </style>
  <section class="panel emb rv rsvp" id="s-rsvp">
-  <p class="kicker">Kindly reply</p>
+  <p class="kicker" data-t="kRsvp">Kindly reply</p>
   <h2 id="hRsvp"></h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <p id="rsvpAsk" style="margin:0"></p>
@@ -285,79 +307,125 @@ h2{font:400 clamp(30px,8.6vw,38px)/1.15 var(--display);letter-spacing:.06em;colo
 //  WEDDING DETAILS — edit everything here
 // =====================================================================
 const CFG={
-  groom:'Khaled', bride:'Mai',
   date:'2027-01-21', time:'18:30',          // YYYY-MM-DD, 24h time
   durationHours:5,
-  venue:'Dar El-Marasem for Police Officers',
-  address:'Akhenaten Hall',
   mapUrl:'https://maps.app.goo.gl/WXCvugx4YiS6Lggw8',
-  music:'walad-loop.mp3',                         // '' for no music
+  music:'walad-loop.mp3',                    // '' for no music
   autoScroll:true,                           // page glides down by itself after opening; stops when the guest touches it
-
-  coverInvites:'Cordially invite you',
-  openLabel:'Open',
-  hint:'Tap Open — turn your sound on',
-
-  // families (set to [] to hide)
-  families:[],
-  verse1:'With hearts full of love and joy, and a prayer for God’s blessing on the life we begin together, we joyfully invite you to celebrate our wedding',
-  verse2:'Your presence would make our joy complete',
-
-  whenTitle:'Our wedding day',
-  galleryTitle:'Our story',
-  gallery:[{src:'img/p-kids.jpg',pos:'50% 30%'},{src:'img/p-horse.jpg',pos:'58% 40%'},{src:'img/p-smile.jpg',pos:'22% 25%'},{src:'img/p-walk.jpg',pos:'50% 45%'}],  // your photos ({src,pos}); [] hides
-
-  orderTitle:'Order of the evening',
-  timeline:[
-    {time:'6:30 PM', what:'The wedding begins'}
-  ],
-  mapLabel:'Get directions', calendarLabel:'Add to calendar',
-
-  notesTitle:'With love',
-  notes:['Your presence makes our joy complete.','Kindly arrive on time so you don’t miss a moment.','Your prayers and wishes are the loveliest gift.'],
-  notesEnd:'Thank you for your love and understanding',
-
+  defaultLang:'en',                          // 'en' or 'ar' — what guests see first (add ?lang=ar to the link to open in Arabic)
+  gallery:[{src:'img/p-kids.jpg'},{src:'img/p-horse.jpg'},{src:'img/p-smile.jpg'},{src:'img/p-walk.jpg'}],  // your photos; [] hides
   // RSVP opens WhatsApp to this number (international format, e.g. '201001234567'). '' hides the section.
   rsvpWhatsApp:'',
-  rsvpTitle:'Will you join us?',
-  rsvpAsk:'Kindly let us know at your earliest convenience',
-  rsvpLabels:{name:'Full name',yes:'Joyfully accept',no:'Regretfully decline',note:'A note for the couple',send:'Send reply',needName:'Please write your name',needAns:'Please choose a reply'},
 
-  seeYou:'Your presence would be the greatest gift we could receive'
+  // ---------------- all the words, in both languages ----------------
+  text:{
+    en:{
+      groom:'Khaled', bride:'Mai', and:'&', seal:'K&M',
+      venue:'Dar El-Marasem for Police Officers', address:'Akhenaten Hall',
+      coverInvites:'Cordially invite you', openLabel:'Open', hint:'Tap Open — turn your sound on',
+      saveTheDate:'SAVE THE DATE',
+      kFamilies:'Together with their families',
+      families:[],                           // e.g. [{label:'The groom’s family',names:'Mr. & Mrs. …'},{label:'The bride’s family',names:'…'}]
+      verse1:'With hearts full of love and joy, and a prayer for God’s blessing on the life we begin together, we joyfully invite you to celebrate our wedding',
+      verse2:'Your presence would make our joy complete',
+      kCelebration:'The celebration', whenTitle:'Our wedding day', at:'at',
+      days:'Days', hours:'Hours', mins:'Min', secs:'Sec', calendarLabel:'Add to calendar',
+      kMoments:'Moments', galleryTitle:'Our story',
+      kEvening:'The evening', orderTitle:'Order of the evening',
+      timeline:[{time:'6:30 PM', what:'The wedding begins'}],
+      kWhere:'Where we meet', mapLabel:'Get directions',
+      kNotes:'A note to our guests', notesTitle:'With love',
+      notes:['Your presence makes our joy complete.','Kindly arrive on time so you don’t miss a moment.','Your prayers and wishes are the loveliest gift.'],
+      notesEnd:'Thank you for your love and understanding',
+      kRsvp:'Kindly reply', rsvpTitle:'Will you join us?', rsvpAsk:'Kindly let us know at your earliest convenience',
+      rsvp:{name:'Full name',yes:'Joyfully accept',no:'Regretfully decline',note:'A note for the couple',send:'Send reply',needName:'Please write your name',needAns:'Please choose a reply',msgName:'Name',msgReply:'Reply',msgNote:'Note'},
+      seeYou:'Your presence would be the greatest gift we could receive',
+      docTitle:'Wedding Invitation', calTitle:'Wedding'
+    },
+    ar:{
+      groom:'خالد', bride:'مي', and:'و', seal:'خ و م',
+      venue:'دار المراسم لضباط الشرطة', address:'قاعة إخناتون',
+      coverInvites:'يتشرفان بدعوتكم', openLabel:'افتح', hint:'اضغط «افتح» — وشغّل الصوت',
+      saveTheDate:'احفظوا الموعد',
+      kFamilies:'بصحبة عائلتيهما',
+      families:[],
+      verse1:'بقلوبٍ يملؤها الحب والفرح، ودعاءٍ بأن يبارك الله حياتنا التي نبدؤها معًا، يسعدنا أن ندعوكم لمشاركتنا فرحة زفافنا',
+      verse2:'بحضوركم تكتمل فرحتنا',
+      kCelebration:'الاحتفال', whenTitle:'يوم زفافنا', at:'الساعة',
+      days:'يوم', hours:'ساعة', mins:'دقيقة', secs:'ثانية', calendarLabel:'أضف إلى التقويم',
+      kMoments:'لحظاتنا', galleryTitle:'حكايتنا',
+      kEvening:'الأمسية', orderTitle:'برنامج الحفل',
+      timeline:[{time:'٦:٣٠ مساءً', what:'بداية حفل الزفاف'}],
+      kWhere:'مكان الحفل', mapLabel:'الاتجاهات على الخريطة',
+      kNotes:'رسالة إلى ضيوفنا', notesTitle:'مع حبنا',
+      notes:['حضوركم يكمل فرحتنا.','نرجو الحضور في الموعد حتى لا يفوتكم شيء.','دعواتكم وأمنياتكم أجمل هدية.'],
+      notesEnd:'شكرًا لمحبتكم وتفهمكم',
+      kRsvp:'نرجو الرد', rsvpTitle:'هل ستشاركوننا فرحتنا؟', rsvpAsk:'يسعدنا أن تخبرونا في أقرب وقت',
+      rsvp:{name:'الاسم بالكامل',yes:'سأحضر بكل سرور',no:'أعتذر عن الحضور',note:'رسالة للعروسين',send:'إرسال الرد',needName:'من فضلك اكتب اسمك',needAns:'من فضلك اختر الرد',msgName:'الاسم',msgReply:'الرد',msgNote:'رسالة'},
+      seeYou:'حضوركم هو أجمل هدية يمكن أن نتلقاها',
+      docTitle:'دعوة زفاف', calTitle:'حفل زفاف'
+    }
+  }
 };
 // =====================================================================
 
 const $=id=>document.getElementById(id),html=(id,v)=>{const e=$(id);if(e)e.innerHTML=v};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const [Y,M,D]=CFG.date.split('-').map(Number),[hh,mm]=CFG.time.split(':').map(Number),when=new Date(Y,M-1,D,hh,mm);
-const pad=n=>String(n).padStart(2,'0'),pair=CFG.groom+' & '+CFG.bride;
-const monthName=when.toLocaleDateString('en-GB',{month:'long'}),weekday=when.toLocaleDateString('en-GB',{weekday:'long'});
-const timeTxt=when.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-const longDate=monthName+' '+D+', '+Y;
-document.title=pair+' | Wedding Invitation';
-
-// cover
-html('sealTxt',CFG.groom[0]+'&amp;'+CFG.bride[0]);html('cGroom',CFG.groom);html('cBride',CFG.bride);html('cDate',longDate);
-html('cInv',CFG.coverInvites);html('openBtn',CFG.openLabel);html('hint',CFG.hint);
-// hero (letters animate in one by one)
-const letters=(id,t)=>{$(id).innerHTML=[...t.toUpperCase()].map((c,i)=>`<span style="transition-delay:${i*.07}s">${c===' '?'&nbsp;':c}</span>`).join('')};
-letters('hGroom',CFG.groom);letters('hBride',CFG.bride);
-html('hWhen',pad(D)+' · '+pad(M)+' · '+Y);
-// invitation
-if(CFG.families&&CFG.families.length===2)$('families').innerHTML=`<div><small>${CFG.families[0].label}</small><b>${CFG.families[0].names}</b></div><i></i><div><small>${CFG.families[1].label}</small><b>${CFG.families[1].names}</b></div>`;else $('families').remove();
-html('verse1',CFG.verse1);html('couple',pair);html('verse2',CFG.verse2);
-// date
-html('hWhen2',CFG.whenTitle);html('dWeek',weekday);html('dDay',D);html('dMonth',monthName);html('dYear',Y);html('dTime','at '+timeTxt);html('calLbl',CFG.calendarLabel);
+const pad=n=>String(n).padStart(2,'0');
+let T=CFG.text.en,L='en',loc='en-GB',pair='';
+const num=(n,two)=>new Intl.NumberFormat(L==='ar'?'ar-EG':'en-US',{minimumIntegerDigits:two?2:1,useGrouping:false}).format(n);
 const z=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,''),end=new Date(when.getTime()+CFG.durationHours*36e5);
-$('calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(pair+' — Wedding')+'&dates='+z(when)+'/'+z(end)+'&location='+encodeURIComponent(CFG.venue+', '+CFG.address);
+const letters=(id,t)=>{$(id).innerHTML=L==='ar'?`<span>${t}</span>`:[...t.toUpperCase()].map((c,i)=>`<span style="transition-delay:${i*.07}s">${c===' '?'&nbsp;':c}</span>`).join('')};
+
+function render(lang){
+  L=CFG.text[lang]?lang:'en';T=CFG.text[L];loc=L==='ar'?'ar-EG':'en-GB';
+  const root=document.documentElement;root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
+  pair=T.groom+' '+T.and+' '+T.bride;
+  const monthName=when.toLocaleDateString(loc,{month:'long'}),weekday=when.toLocaleDateString(loc,{weekday:'long'});
+  const timeTxt=when.toLocaleTimeString(L==='ar'?'ar-EG':'en-US',{hour:'numeric',minute:'2-digit'});
+  const dots=num(D,1)+' · '+num(M,1)+' · '+num(Y);
+  const dots2=num(D,true)+' · '+num(M,true)+' · '+num(Y);
+  document.title=pair+' | '+T.docTitle;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(v!=null)e.innerHTML=v});
+  // cover
+  html('sealTxt',T.seal);html('cGroom',T.groom);html('cBride',T.bride);
+  html('cDate',L==='ar'?num(D)+' '+monthName+' '+num(Y):monthName+' '+D+', '+Y);
+  html('cInv',T.coverInvites);html('openBtn',T.openLabel);html('hint',T.hint);
+  // hero
+  letters('hGroom',T.groom);letters('hBride',T.bride);html('hWhen',dots2);
+  // invitation
+  const fam=$('families');
+  if(fam){if(T.families&&T.families.length===2){fam.hidden=false;fam.innerHTML=`<div><small>${T.families[0].label}</small><b>${T.families[0].names}</b></div><i></i><div><small>${T.families[1].label}</small><b>${T.families[1].names}</b></div>`}else fam.hidden=true}
+  html('verse1',T.verse1);html('couple',pair);html('verse2',T.verse2);
+  // date
+  html('hWhen2',T.whenTitle);html('dWeek',weekday);html('dDay',num(D));html('dMonth',monthName);html('dYear',num(Y));html('dTime',T.at+' '+timeTxt);html('calLbl',T.calendarLabel);
+  $('calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(pair+' — '+T.calTitle)+'&dates='+z(when)+'/'+z(end)+'&location='+encodeURIComponent(T.venue+', '+T.address);
+  for(const k in last)delete last[k];tick();
+  // gallery, timeline, venue
+  html('hGal',T.galleryTitle);html('hOrder',T.orderTitle);
+  $('timeline').innerHTML=T.timeline.map((e,i)=>`<li style="--d:${.4+i*.35}s"><b>${e.time}</b><span>${e.what}</span></li>`).join('');
+  html('venue',T.venue);html('addr',T.address);html('mapLbl',T.mapLabel);
+  $('mapBtn').href=CFG.mapUrl||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(T.venue+', '+T.address));
+  // notes
+  if($('s-notes')){if(T.notes&&T.notes.length){$('s-notes').hidden=false;html('hNotes',T.notesTitle);
+    $('noteList').innerHTML=T.notes.map(n=>`<p class="verse">${n}</p><svg class="orn" aria-hidden="true"><use href="#orn"/></svg>`).join('')+`<p class="verse" style="font-style:italic;color:var(--soft)">${T.notesEnd}</p>`}else $('s-notes').hidden=true}
+  // rsvp
+  if($('s-rsvp')){const R=T.rsvp;html('hRsvp',T.rsvpTitle);html('rsvpAsk',T.rsvpAsk);html('lName',R.name);html('lYes',R.yes);html('lNo',R.no);html('lNote',R.note);html('lSend',R.send);$('rsvpMsg').textContent=''}
+  html('seeYou',T.seeYou);html('footNames',L==='ar'?pair:pair.toUpperCase());html('footDate',dots2);
+  // switch state
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+  try{localStorage.setItem('inviteLang',L)}catch(e){}
+}
+
 const last={};
 function setFlip(id,v){const e=$(id);if(last[id]===v)return;last[id]=v;e.textContent=v;if(!reduce){e.classList.remove('tick');void e.offsetWidth;e.classList.add('tick')}}
-function tick(){const s=Math.max(0,Math.floor((when-new Date())/1000));setFlip('cd',String(Math.floor(s/86400)));setFlip('ch',pad(Math.floor(s%86400/3600)));setFlip('cm',pad(Math.floor(s%3600/60)));setFlip('cs',pad(s%60))}
-tick();setInterval(tick,1000);
-// gallery: 3D ring
+function tick(){const s=Math.max(0,Math.floor((when-new Date())/1000));setFlip('cd',num(Math.floor(s/86400)));setFlip('ch',num(Math.floor(s%86400/3600),true));setFlip('cm',num(Math.floor(s%3600/60),true));setFlip('cs',num(s%60,true))}
+setInterval(tick,1000);
+// gallery: 3D ring (built once; the photos don't change with the language)
 if(CFG.gallery&&CFG.gallery.length){
-  html('hGal',CFG.galleryTitle);const n=CFG.gallery.length,step=360/n,rad=Math.round(120/Math.tan(Math.PI/n))+50;
-  $('ring').innerHTML=CFG.gallery.map((g,i)=>{const src=g.src||g,pos=g.pos||'50% 50%';return `<figure style="background-image:url('${src}');transform:rotateY(${i*step}deg) translateZ(${rad}px)"></figure>`}).join('');
+  const n=CFG.gallery.length,step=360/n,rad=Math.round(120/Math.tan(Math.PI/n))+50;
+  $('ring').innerHTML=CFG.gallery.map((g,i)=>{const src=g.src||g;return `<figure style="background-image:url('${src}');transform:rotateY(${i*step}deg) translateZ(${rad}px)"></figure>`}).join('');
   $('dots').innerHTML=CFG.gallery.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}"></button>`).join('');
   let cur=0;const show=i=>{cur=(i+n)%n;$('ring').style.transform=`translateZ(${-rad}px) rotateY(${-cur*step}deg)`;[...$('dots').children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
   show(0);[...$('dots').children].forEach((b,k)=>b.onclick=()=>{show(k);reset()});
@@ -365,27 +433,21 @@ if(CFG.gallery&&CFG.gallery.length){
   let sx=null;$('gal').addEventListener('pointerdown',e=>sx=e.clientX);
   $('gal').addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>30){show(cur+(dx<0?1:-1));reset()}});
 }else $('s-gal').remove();
-// timeline
-html('hOrder',CFG.orderTitle);
-$('timeline').innerHTML=CFG.timeline.map((e,i)=>`<li style="--d:${.4+i*.35}s"><b>${e.time}</b><span>${e.what}</span></li>`).join('');
-// venue
-html('venue',CFG.venue);html('addr',CFG.address);html('mapLbl',CFG.mapLabel);
-$('mapBtn').href=CFG.mapUrl||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CFG.venue+', '+CFG.address));
-// notes
-if(CFG.notes&&CFG.notes.length){html('hNotes',CFG.notesTitle);
-  $('noteList').innerHTML=CFG.notes.map(n=>`<p class="verse">${n}</p><svg class="orn" aria-hidden="true"><use href="#orn"/></svg>`).join('')+`<p class="verse" style="font-style:italic;color:var(--soft)">${CFG.notesEnd}</p>`;
-}else $('s-notes').remove();
-// rsvp
-if(CFG.rsvpWhatsApp){const L=CFG.rsvpLabels;html('hRsvp',CFG.rsvpTitle);html('rsvpAsk',CFG.rsvpAsk);html('lName',L.name);html('lYes',L.yes);html('lNo',L.no);html('lNote',L.note);html('lSend',L.send);
-  $('rsvpForm').addEventListener('submit',ev=>{ev.preventDefault();
-    const n=$('gName').value.trim(),a=(document.querySelector('input[name=ans]:checked')||{}).value,note=$('gNote').value.trim();
-    if(!n){$('rsvpMsg').textContent=L.needName;$('gName').focus();return}
-    if(!a){$('rsvpMsg').textContent=L.needAns;return}
-    $('rsvpMsg').textContent='';
-    location.href='https://wa.me/'+CFG.rsvpWhatsApp.replace(/\D/g,'')+'?text='+encodeURIComponent(`${pair} — RSVP\nName: ${n}\nReply: ${a==='yes'?L.yes:L.no}`+(note?`\nNote: ${note}`:''));
-  });
-}else $('s-rsvp').remove();
-html('seeYou',CFG.seeYou);html('footNames',pair.toUpperCase());html('footDate',pad(D)+' · '+pad(M)+' · '+Y);
+if(!CFG.rsvpWhatsApp)$('s-rsvp').remove();
+else $('rsvpForm').addEventListener('submit',ev=>{ev.preventDefault();const R=T.rsvp;
+  const n=$('gName').value.trim(),a=(document.querySelector('input[name=ans]:checked')||{}).value,note=$('gNote').value.trim();
+  if(!n){$('rsvpMsg').textContent=R.needName;$('gName').focus();return}
+  if(!a){$('rsvpMsg').textContent=R.needAns;return}
+  $('rsvpMsg').textContent='';
+  location.href='https://wa.me/'+CFG.rsvpWhatsApp.replace(/\D/g,'')+'?text='+encodeURIComponent(`${pair} — RSVP\n${R.msgName}: ${n}\n${R.msgReply}: ${a==='yes'?R.yes:R.no}`+(note?`\n${R.msgNote}: ${note}`:''));
+});
+// language: link (?lang=ar) > guest's last choice > default
+let startLang=CFG.defaultLang;
+try{startLang=localStorage.getItem('inviteLang')||startLang}catch(e){}
+const qp=new URLSearchParams(location.search).get('lang');if(qp)startLang=qp;
+render(startLang);
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();render(b.dataset.lang);
+  document.querySelectorAll('.big').forEach(el=>{if(el.classList.contains('on')){el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}})}));
 
 // ---------- motion ----------
 // reveal on scroll (3D tilt-up), letters, timeline line
